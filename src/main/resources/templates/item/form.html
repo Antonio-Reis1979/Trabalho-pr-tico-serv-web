@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <title>SisGeCom – Item</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container py-4" style="max-width: 700px;">
+    <div class="d-flex align-items-center mb-4">
+        <a th:href="@{/itens}" class="btn btn-outline-secondary me-3">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <h4 class="mb-0">
+            <i class="bi bi-box-seam me-2"></i>
+            <span th:text="${item.id == null ? 'Cadastrar Item' : 'Editar Item'}">Item</span>
+        </h4>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <form th:action="@{/itens/salvar}" th:object="${item}" method="post" novalidate>
+                <input type="hidden" th:field="*{id}"/>
+                <input type="hidden" th:field="*{disponivel}"/>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Nome do Item *</label>
+                    <input type="text" th:field="*{nome}"
+                           class="form-control" th:classappend="${#fields.hasErrors('nome')} ? 'is-invalid'"
+                           placeholder="Ex: Furadeira Bosch 650W"/>
+                    <div class="invalid-feedback" th:errors="*{nome}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Descrição</label>
+                    <textarea th:field="*{descricao}"
+                              class="form-control" th:classappend="${#fields.hasErrors('descricao')} ? 'is-invalid'"
+                              rows="3" placeholder="Descreva o item, condição de uso, acessórios, etc."></textarea>
+                    <div class="invalid-feedback" th:errors="*{descricao}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Categoria *</label>
+                    <select th:field="*{categoria}"
+                            class="form-select" th:classappend="${#fields.hasErrors('categoria')} ? 'is-invalid'">
+                        <option value="">Selecione uma categoria...</option>
+                        <option th:each="cat : ${categorias}"
+                                th:value="${cat.name()}"
+                                th:text="${cat.descricao}"></option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{categoria}"></div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Proprietário *</label>
+                    <select th:field="*{dono.id}"
+                            class="form-select" th:classappend="${#fields.hasErrors('dono')} ? 'is-invalid'">
+                        <option value="">Selecione o proprietário...</option>
+                        <option th:each="u : ${usuarios}"
+                                th:value="${u.id}"
+                                th:text="${u.nome + ' – Apto ' + u.apartamento}"></option>
+                    </select>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle me-1"></i>Salvar
+                    </button>
+                    <a th:href="@{/itens}" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

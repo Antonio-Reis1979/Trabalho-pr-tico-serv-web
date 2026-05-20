@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SisGeCom – Reservas</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" th:href="@{/}"><i class="bi bi-share-fill me-2"></i>SisGeCom</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}"><i class="bi bi-house me-1"></i>Início</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/item/}"><i class="bi bi-box-seam me-1"></i>Itens</a></li>
+                <li class="nav-item"><a class="nav-link active" th:href="@{/reserva/}"><i class="bi bi-calendar-check me-1"></i>Reservas</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/morador/}"><i class="bi bi-people me-1"></i>Moradores</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR com itens disponíveis -->
+        <nav class="col-md-2 d-none d-md-block sidebar py-3">
+            <h6 class="sidebar-heading px-3 mt-2 mb-1 text-uppercase fw-bold text-muted">
+                <i class="bi bi-box-seam me-1"></i>Itens Livres
+            </h6>
+            <ul class="nav flex-column">
+                <li th:each="item : ${listaItens}" class="nav-item">
+                    <a class="nav-link small py-1"
+                       th:href="@{/reserva/nova(itemId=${item.id})}"
+                       th:text="${item.nome}"></a>
+                </li>
+                <li th:if="${#lists.isEmpty(listaItens)}" class="nav-item">
+                    <span class="nav-link text-muted small">Nenhum disponível</span>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="col-md-10 ms-sm-auto px-4 py-3">
+
+            <!-- Alertas flash -->
+            <div th:if="${sucesso}" class="alert alert-success alert-dismissible fade show">
+                <i class="bi bi-check-circle me-2"></i><span th:text="${sucesso}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- FORMULÁRIO de nova reserva -->
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-primary text-white fw-semibold">
+                            <i class="bi bi-calendar-plus me-2"></i>Solicitar Reserva
+                        </div>
+                        <div class="card-body">
+                            <form method="POST" th:object="${novaReserva}" th:action="@{/reserva/salvar}">
+                                <input type="hidden" th:field="*{id}"/>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Item *</label>
+                                    <select name="item" th:field="*{item}" class="form-select" required>
+                                        <option value="">Selecione o item...</option>
+                                        <option th:each="i : ${listaItens}"
+                                                th:value="${i.id}"
+                                                th:text="${i.nome + ' (' + i.categoria.descricao + ')'}"></option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Morador *</label>
+                                    <select name="morador" th:field="*{morador}" class="form-select" required>
+                                        <option value="">Selecione o morador...</option>
+                                        <option th:each="m : ${listaMoradores}"
+                                                th:value="${m.id}"
+                                                th:text="${m.nome + ' – Apto ' + m.apartamento}"></option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Data de Retirada *</label>
+                                    <input type="date" name="dataRetirada" th:field="*{dataRetirada}"
+                                           class="form-control" required/>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Data de Devolução *</label>
+                                    <input type="date" name="dataDevolucao" th:field="*{dataDevolucao}"
+                                           class="form-control" required/>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Observação</label>
+                                    <textarea name="observacao" th:field="*{observacao}"
+                                              class="form-control" rows="2"
+                                              placeholder="Informações adicionais..."></textarea>
+                                </div>
+
+                                <!-- Alerta de confirmação antes do submit -->
+                                <div class="alert alert-info border-0 small p-2 mb-3">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    A reserva ficará <strong>Pendente</strong> até aprovação.
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100"
+                                        onclick="return confirm('Confirmar solicitação de reserva?')">
+                                    <i class="bi bi-calendar-check me-1"></i>Solicitar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABELA de reservas -->
+                <div class="col-md-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header fw-semibold bg-white">
+                            <i class="bi bi-calendar-check me-2"></i>Histórico de Reservas
+                            <span class="badge bg-primary ms-2" th:text="${#lists.size(listaReservas)}"></span>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Item</th>
+                                            <th>Morador</th>
+                                            <th>Retirada</th>
+                                            <th>Devolução</th>
+                                            <th>Status</th>
+                                            <th class="text-center">Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="r : ${listaReservas}">
+                                            <td class="text-muted" th:text="${r.id}"></td>
+                                            <td>
+                                                <span class="fw-semibold" th:text="${r.item.nome}"></span><br>
+                                                <small class="text-muted" th:text="${r.item.categoria.descricao}"></small>
+                                            </td>
+                                            <td>
+                                                <span th:text="${r.morador.nome}"></span><br>
+                                                <small class="text-muted">Apto <span th:text="${r.morador.apartamento}"></span></small>
+                                            </td>
+                                            <td th:text="${#temporals.format(r.dataRetirada, 'dd/MM/yyyy')}"></td>
+                                            <td th:text="${#temporals.format(r.dataDevolucao, 'dd/MM/yyyy')}"></td>
+                                            <td>
+                                                <span th:switch="${r.status.name()}">
+                                                    <span th:case="'PENDENTE'" class="badge bg-warning text-dark">Pendente</span>
+                                                    <span th:case="'APROVADA'" class="badge bg-success">Aprovada</span>
+                                                    <span th:case="'DEVOLVIDO'" class="badge bg-info text-dark">Devolvido</span>
+                                                    <span th:case="'CANCELADA'" class="badge bg-secondary">Cancelada</span>
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                <!-- Aprovar (só pendente) -->
+                                                <a th:if="${r.status.name() == 'PENDENTE'}"
+                                                   th:href="@{/reserva/aprovar/{id}(id=${r.id})}"
+                                                   class="btn btn-sm btn-success me-1"
+                                                   title="Aprovar"
+                                                   onclick="return confirm('Aprovar esta reserva?')">
+                                                    <i class="bi bi-check-lg"></i>
+                                                </a>
+                                                <!-- Devolver (só aprovada) -->
+                                                <a th:if="${r.status.name() == 'APROVADA'}"
+                                                   th:href="@{/reserva/devolver/{id}(id=${r.id})}"
+                                                   class="btn btn-sm btn-info me-1"
+                                                   title="Registrar Devolução"
+                                                   onclick="return confirm('Registrar devolução?')">
+                                                    <i class="bi bi-arrow-return-left"></i>
+                                                </a>
+                                                <!-- Cancelar (pendente ou aprovada) -->
+                                                <a th:if="${r.status.name() == 'PENDENTE' or r.status.name() == 'APROVADA'}"
+                                                   th:href="@{/reserva/cancelar/{id}(id=${r.id})}"
+                                                   class="btn btn-sm btn-outline-danger"
+                                                   title="Cancelar"
+                                                   onclick="return confirm('Cancelar esta reserva?')">
+                                                    <i class="bi bi-x-lg"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr th:if="${#lists.isEmpty(listaReservas)}">
+                                            <td colspan="7" class="text-center text-muted py-4">
+                                                Nenhuma reserva registrada.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
