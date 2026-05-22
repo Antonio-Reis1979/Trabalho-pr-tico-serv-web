@@ -13,9 +13,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 @RequiredArgsConstructor
 public class HomeController {
 
-    private final ItemService itemService;
-    private final UsuarioService usuarioService;
-    private final ReservaService reservaService;
+    private final ItemService itemService = new ItemService();
+    private final UsuarioService usuarioService = new UsuarioService();
+    private final ReservaService reservaService = new ReservaService();
 
     @GetMapping("/")
     public String home(Model model) {

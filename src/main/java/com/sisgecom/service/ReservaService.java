@@ -14,8 +14,8 @@ import java.util.List;
 @Transactional
 public class ReservaService {
 
-    private final ReservaRepository reservaRepository;
-    private final ItemService itemService;
+    private final ReservaRepository reservaRepository = null;
+    private final ItemService itemService = new ItemService();
 
     public List<Reserva> listarTodas() {
         return reservaRepository.findAll();

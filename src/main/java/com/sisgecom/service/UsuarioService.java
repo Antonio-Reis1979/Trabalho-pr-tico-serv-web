@@ -13,7 +13,7 @@ import java.util.List;
 @Transactional
 public class UsuarioService {
 
-    private final UsuarioRepository usuarioRepository;
+    private final UsuarioRepository usuarioRepository = null;
 
     public List<Usuario> listarTodos() {
         return usuarioRepository.findAll();

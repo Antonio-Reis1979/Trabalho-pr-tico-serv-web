@@ -1,0 +1,15 @@
+com\sisgecom\service\UsuarioService.class
+com\sisgecom\model\Item$ItemBuilder.class
+com\sisgecom\model\Categoria.class
+com\sisgecom\repository\UsuarioRepository.class
+com\sisgecom\model\Reserva.class
+com\sisgecom\model\Reserva$ReservaBuilder.class
+com\sisgecom\SisGeComApplication.class
+com\sisgecom\model\Item.class
+com\sisgecom\DataLoader.class
+com\sisgecom\repository\ItemRepository.class
+com\sisgecom\model\Usuario.class
+com\sisgecom\model\StatusReserva.class
+com\sisgecom\controller\HomeController.class
+com\sisgecom\model\Usuario$UsuarioBuilder.class
+com\sisgecom\service\ItemService.class

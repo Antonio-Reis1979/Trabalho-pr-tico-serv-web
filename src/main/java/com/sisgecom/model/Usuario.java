@@ -37,9 +37,11 @@ public class Usuario {
     @Column(nullable = false, length = 20)
     private String apartamento;
 
+    @ToString.Exclude
     @OneToMany(mappedBy = "dono", cascade = CascadeType.ALL)
     private List<Item> itens;
 
+    @ToString.Exclude
     @OneToMany(mappedBy = "solicitante", cascade = CascadeType.ALL)
     private List<Reserva> reservas;
 }

@@ -1,4 +1,4 @@
-package br.edu.ifms.tsi.sisgecom;
+package com.sisgecom;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

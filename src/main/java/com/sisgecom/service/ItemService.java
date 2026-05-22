@@ -14,7 +14,7 @@ import java.util.List;
 @Transactional
 public class ItemService {
 
-    private final ItemRepository itemRepository;
+    private final ItemRepository itemRepository = null;
 
     public List<Item> listarTodos() {
         return itemRepository.findAll();

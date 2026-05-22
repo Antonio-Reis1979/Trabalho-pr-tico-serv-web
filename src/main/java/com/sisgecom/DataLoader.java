@@ -13,8 +13,8 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class DataLoader implements CommandLineRunner {
 
-    private final UsuarioRepository usuarioRepository;
-    private final ItemRepository itemRepository;
+    private final UsuarioRepository usuarioRepository = null;
+    private final ItemRepository itemRepository = null;
 
     @Override
     public void run(String... args) {

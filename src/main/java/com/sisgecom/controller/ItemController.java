@@ -17,8 +17,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @RequiredArgsConstructor
 public class ItemController {
 
-    private final ItemService itemService;
-    private final UsuarioService usuarioService;
+    private final ItemService itemService = new ItemService();
+    private final UsuarioService usuarioService = new UsuarioService();
 
     @GetMapping
     public String listar(@RequestParam(required = false) String categoria,

@@ -19,10 +19,12 @@ public class Reserva {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ToString.Exclude
     @ManyToOne
     @JoinColumn(name = "item_id", nullable = false)
     private Item item;
 
+    @ToString.Exclude
     @ManyToOne
     @JoinColumn(name = "solicitante_id", nullable = false)
     private Usuario solicitante;
@@ -37,6 +39,7 @@ public class Reserva {
     @Column(nullable = false)
     private LocalDate dataDevolucao;
 
+    @Builder.Default
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private StatusReserva status = StatusReserva.PENDENTE;
@@ -44,4 +47,24 @@ public class Reserva {
     @Size(max = 300)
     @Column(length = 300)
     private String observacao;
+
+	public void setItem(Item buscarPorId) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public Object getDataRetirada() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public Object getDataDevolucao() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public Object getItem() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

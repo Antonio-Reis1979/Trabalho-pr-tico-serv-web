@@ -17,9 +17,9 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @RequiredArgsConstructor
 public class ReservaController {
 
-    private final ReservaService reservaService;
-    private final ItemService itemService;
-    private final UsuarioService usuarioService;
+    private final ReservaService reservaService = new ReservaService();
+    private final ItemService itemService = new ItemService();
+    private final UsuarioService usuarioService = new UsuarioService();
 
     @GetMapping
     public String listar(Model model) {

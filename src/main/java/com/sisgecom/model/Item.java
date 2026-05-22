@@ -32,13 +32,21 @@ public class Item {
     @Column(nullable = false)
     private Categoria categoria;
 
+    @Builder.Default
     @Column(nullable = false)
     private boolean disponivel = true;
 
+    @ToString.Exclude
     @ManyToOne
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario dono;
 
+    @ToString.Exclude
     @OneToMany(mappedBy = "item", cascade = CascadeType.ALL)
     private List<Reserva> reservas;
+
+	public void setDisponivel(boolean disponivel2) {
+		// TODO Auto-generated method stub
+		
+	}
 }
